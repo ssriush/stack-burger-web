@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" 
+    integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" 
+    crossorigin="anonymous" 
+    referrerpolicy="no-referrer">
+    <title>Restuarant Web Site</title>
+    <link rel="stylesheet" href="styles/style.css"/>
+</head>
+
+<div id="checkout-modal" class="checkout-modal"  aria-hidden="true">
+<div class="checkout-box">
+<button type="button" id="close-checkout" class="checkout-close" aria-label="Close">&times;</button>
+<h3>Checkout</h3>
+<p id="checkout-total" class="checkout-total">Total: $0.00</p>
+<form id="checkout-form">
+  <div class="checkout-field">
+    <label for="customer-name">Full Name</label>
+    <input id="customer-name" type="text" placeholder="Full Name" required />
+  </div>
+
+  <div class="checkout-field">
+    <label for="customer-address">Delivery Address</label>
+    <input id="customer-address" type="text" placeholder="Street, apartment, district" required />
+  </div>
+
+  <div class="checkout-field">
+    <label for="customer-phone">Phone Number</label>
+    <input id="customer-phone" type="tel" placeholder="05XX XXX XX XX" required />
+  </div>
+
+  <div class="checkout-field">
+    <label for="card-number">Card Number</label>
+    <input id="card-number" type="text" inputmode="numeric" maxlength="19" placeholder="1234 5678 9012 3456" required />
+  </div>
+
+  <div class="checkout-row">
+    <div class="checkout-field">
+      <label for="card-expiry">Expiry</label>
+      <input id="card-expiry" type="text" inputmode="numeric" maxlength="5" placeholder="MM/YY" required />
+    </div>
+
+    <div class="checkout-field">
+      <label for="card-cvv">CVV</label>
+      <input id="card-cvv" type="password" inputmode="numeric" maxlength="4" placeholder="123" required />
+    </div>
+  </div>
+
+  <button type="submit" class="btn checkout-submit">Pay Now</button>
+</form>
+
+<div id="checkout-success-box" class="checkout-success-box">
+  <p>Your order has been received successfully and will be delivered as soon as possible.</p>
+  <button type="button" id="checkout-done-btn" class="btn checkout-submit">Back to Home</button>
+</div>
+</div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<body>
+    <!-- header section start-->
+    <header class="header">
+        <a href="#" class="logo">
+            <img src="images/logo.jpg" alt="logo"/>
+        </a>
+        <nav class="navbar">
+            <a href="#home" class="active">Home</a>
+            <a href="#about" >About</a>
+            <a href="#menu" >Menu</a>
+            <a href="#products" >Products</a>
+            <a href="#review" >Review</a>
+            <a href="#contact" >Contact</a>
+        </nav>
+        <div class="buttons">
+            <button id="search-btn">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+            <button id="cart-btn">
+                <i class="fa-solid fa-basket-shopping"></i>
+            </button>
+            <button id="menu-btn">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            
+        </div>
+
+        <div class="search-form">
+            <input 
+            type="text" 
+            class="search-input" 
+            id="search-box" 
+            placeholder="search-here"
+            />
+            <i class="fas fa-search"></i>
+        </div>
+
+        <div class="cart-items-container">
+  <div id="cart-list"></div>
+
+  <div class="cart-total-row">
+    <span>Total:</span>
+    <strong id="cart-total-price">$0.00</strong>
+  </div>
+
+  <a href="#" class="btn">Checkout Now</a>
+</div>
+
+    </header>
+    <!-- header section end -->
+
+
+     <!-- home section start -->
+      <section class="home" id="home">
+        <div class="content">
+        <h3>BITE INTO THE STACK</h3>
+        <p>The right place for the most delicious burgers</p>
+        <a href="#menu" class="btn">Order Now</a>
+        </div>
+      </section>
+      <!-- home section end -->
+
+     <!-- menu section start -->
+<section class="menu" id="menu">
+    <h1 class="heading">Our <span>Menu</span></h1>
+    <div class="box-container">
+        <div class="box">
+            <div class="box-head">
+                <img src="images/menu1.jpg"
+                alt="menu" />
+                <span class="menu-category">Menu 1</span>
+                <h3>Double Stack Duo</h3>
+                <div class="price">$39.99 <span>$49.99</span></div> 
+            </div>
+            <div class="box-bottom">
+                <a href="#" class="btn">Add to Cart</a>
+            </div>
+        </div>
+        <div class="box">
+            <div class="box-head">
+                <img src="images/menu2.jpg"
+                alt="menu" />
+                <span class="menu-category">Menu 2</span>
+                <h3>Triple Stack Feast</h3>
+                <div class="price">$69.99 <span>$79.99</span></div> 
+            </div>
+            <div class="box-bottom">
+                <a href="#" class="btn">Add to Cart</a>
+            </div>
+        </div>
+        <div class="box">
+            <div class="box-head">
+                <img src="images/menu3.jpg"
+                alt="menu" />
+                <span class="menu-category">Menu 3</span>
+                <h3>Smokehouse Duo</h3>
+                <div class="price">$39.99 <span>$49.99</span></div> 
+            </div>
+            <div class="box-bottom">
+                <a href="#" class="btn">Add to Cart</a>
+            </div>
+        </div>
+        <div class="box">
+            <div class="box-head">
+                <img src="images/menu4.jpg"
+                alt="menu" />
+                <span class="menu-category">Menu 4</span>
+                <h3>Crispy Chicken Duo</h3>
+                <div class="price">$25.99 <span>$29.99</span></div> 
+            </div>
+            <div class="box-bottom">
+                <a href="#" class="btn">Add to Cart</a>
+            </div>
+        </div>
+    </div>
+</section>
+      <!-- menu section end -->
+
+
+      <!-- products section start -->
+       <section class="products" id="products">
+        <h1 class="heading">Our <span>Products</span></h1>
+        <div class="box-container">
+            <div class="box">
+                <div class="box-head">
+                    <span class="title">Burger 1</span>
+                    <a href="#" class="name">Bacon Burger</a>
+                </div>
+                <div class="image">
+                    <img src="images/bb.jpg" alt="" />
+                </div>
+                <div class="box-bottom">
+                    <div class="info">
+                        <b class="price">$12.99</b>
+                        <span class="amount">330g / 760 Cal</span>
+                    </div>
+                    <div class="product-btn">
+                        <a href="#">
+                            <i class="fas fa-plus"></i>
+                        </a>
+                    </div>
+                    </div>
+            </div>
+
+                <div class="box">
+                <div class="box-head">
+                    <span class="title">Burger 2</span>
+                    <a href="#" class="name">Chicken Burger</a>
+                </div>
+                <div class="image">
+                    <img src="images/cb.jpg" alt="" />
+                </div>
+                <div class="box-bottom">
+                    <div class="info">
+                        <b class="price">$9.99</b>
+                        <span class="amount">320g / 710 Cal</span>
+                    </div>
+                    <div class="product-btn">
+                        <a href="#">
+                            <i class="fas fa-plus"></i>
+                        </a>
+                    </div>
+                </div>
+                </div>
+
+
+                <div class="box">
+                <div class="box-head">
+                    <span class="title">Burger 3</span>
+                    <a href="#" class="name">Stack Burger</a>
+                </div>
+                <div class="image">
+                    <img src="images/sb.jpg" alt="" />
+                </div>
+                <div class="box-bottom">
+                    <div class="info">
+                        <b class="price">$14.99</b>
+                        <span class="amount">360g / 790 Cal</span>
+                    </div>
+                    <div class="product-btn">
+                        <a href="#">
+                            <i class="fas fa-plus"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="box">
+                <div class="box-head">
+                    <span class="title">Sides</span>
+                    <a href="#" class="name">Fries</a>
+                </div>
+                <div class="image">
+                    <img src="images/ff.jpg" alt="" />
+                </div>
+                <div class="box-bottom">
+                    <div class="info">
+                        <b class="price">$5.99</b>
+                        <span class="amount">180g / 450 Cal</span>
+                    </div>
+                    <div class="product-btn">
+                        <a href="#">
+                            <i class="fas fa-plus"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="box">
+                <div class="box-head">
+                    <span class="title">Sides</span>
+                    <a href="#" class="name">Onion Rings</a>
+                </div>
+                <div class="image">
+                    <img src="images/or.jpg" alt="" />
+                </div>
+                <div class="box-bottom">
+                    <div class="info">
+                        <b class="price">$5.99</b>
+                        <span class="amount">170g / 410 Cal</span>
+                    </div>
+                    <div class="product-btn">
+                        <a href="#">
+                            <i class="fas fa-plus"></i>
+                        </a>
+                    </div>
+                    </div>
+
+            </div>
+
+            <div class="box">
+                <div class="box-head">
+                    <span class="title">Sides</span>
+                    <a href="#" class="name">Chicken Tenders</a>
+                </div>
+                <div class="image">
+                    <img src="images/ct.jpg" alt="" />
+                </div>
+                <div class="box-bottom">
+                    <div class="info">
+                        <b class="price">$7.99</b>
+                        <span class="amount">200g / 500 Cal</span>
+                    </div>
+                    <div class="product-btn">
+                        <a href="#">
+                            <i class="fas fa-plus"></i>
+                        </a>
+                    </div>
+            </div>
+
+
+
+        </div>
+            
+        </section>
+       <!-- products section end -->
+
+
+<!-- about section start -->
+<section class="about" id="about">
+    <h1 class="heading">About <span>Us</span></h1>
+    <div class="row">
+        <div class="image">
+            <img src="images/aboutus.jpg" alt="about" />
+        </div>
+        <div class="content">
+            <h3>Crafted Simple.Smashed Fresh.</h3>
+            <p> At “STACK” BURGER, we keep things simple: great ingredients, high heat, and zero shortcuts.
+            Every burger starts with fresh, daily-ground beef smashed to order for crispy edges and a juicy center, layered onto warm, toasted brioche buns with melted cheddar and our house-made sauces.</p>
+            <p>Paired with hand-cut fries and crisp sides made fresh throughout the day, we’re here to serve honest, unforgettable comfort food without the fuss.
+            </p>
+            <a href="https://en.wikipedia.org/wiki/Hamburger" target="_blank" rel="noopener noreferrer" class="btn">Learn More</a>
+        </div>
+    </div>
+</section>
+<!-- about section end -->
+
+
+<!-- review section start -->
+<section class="review" id="review">
+    <h1 class="heading">star<span> reviews</span></h1>
+    
+    <div class="box-container" > 
+        <div class="box">
+        <img src="images/quote.jpg" alt="quote"/>
+        <p>
+            Hands down the best smash burger in town. The crispy seared edges, melted cheddar, and warm brioche bun are unreal, and those hand-cut fries come out piping hot every single time. Simple menu, zero gimmicks, just incredible flavor.
+        </p>
+        <img src="images/customer3.jpg" alt="customer" class="user"/>
+        <h3>Jensen Ackles</h3>
+        <div class="stars">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star-half-alt"></i>
+
+        </div>
+</div>
+
+<div class="box">
+        <img src="images/quote.jpg" alt="quote"/>
+        <p>
+            Came for the Crispy Chicken Burger and ended up ordering extra onion rings and tenders for the table. Everything is super fresh, crunchy, and never greasy. The atmosphere is warm and laid-back—easily our new Friday night spot.
+        </p>
+        <img src="images/customer1.jpg" alt="customer" class="user"/>
+        <h3>Kendall Jenner</h3>
+        <div class="stars">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star-half-alt"></i>
+
+        </div>
+</div>
+
+
+
+<div class="box">
+        <img src="images/quote.jpg" alt="quote"/>
+        <p>
+            The Bacon BBQ Burger hits the exact balance between smoky, sweet, and savory. You can tell they care about the little details—from the toasted bun that actually holds up to the house sauces on the side. Fast, friendly service too.
+        </p>
+        <img src="images/customer2.jpg" alt="customer" class="user"/>
+        <h3>Kanye West</h3>
+        <div class="stars">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+
+        </div>
+</div>
+
+    </div>
+    <div class="review-controls">
+        <button type="button" 
+        id="prevReview">Önceki</button>
+        <span id="reviewCounter">1 / 3</span>
+        <button type="button" id="nextReview">Sonraki</button></div>
+</section>
+ <!-- review section end -->
+
+
+ <!-- contact section start -->
+<section class="contact" id="contact">
+    <h1 class="heading">contact<span> Us</span></h1>
+    <div class="row">
+        <iframe 
+        class="map"
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d52871.83132684775!2d-118.4407336106053!3d34.08259962495659!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80c2bc04d6d147ab%3A0xd6c7c379fd081ed1!2sBeverly%20Hills%2C%20Kaliforniya%2C%20Amerika%20Birle%C5%9Fik%20Devletleri!5e0!3m2!1str!2str!4v1796575999090!5m2!1str!2str" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+<form>
+    <h3> get in touch</h3>
+    <div class="inputBox">
+        <i class="fas fa-user"></i>
+        <input type="text" placeholder="name" />
+    </div>
+
+    <div class="inputBox">
+        <i class="fas fa-envelope"></i>
+        <input type="email" placeholder="email" />
+    </div>
+
+    <div class="inputBox">
+        <i class="fas fa-phone"></i>
+        <input type="tel" placeholder="phone number" />
+    </div>
+<input type="submit" class="btn" value="contact now">
+<p id="contact-msg" class="contact-msg"></p>
+
+</form>
+    </div>
+</section>
+<!-- contact section end -->
+
+
+<!-- footer section start -->
+
+<section class="footer">
+    <div class="share">
+            <a href="https://www.facebook.com/Burger.King.Turkiye/?locale=tr_TR" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="fab fa-facebook"></a>
+            <a href="https://www.instagram.com/burgerkingtr/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="fab fa-instagram"></a>
+            <a href="https://x.com/BurgerKingTR" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="fab fa-x"></a>
+            <a href="https://tr.linkedin.com/company/burger-king%C2%AE" target="_blank" rel="noopener noreferrer" aria-label="Facebook"class="fab fa-linkedin"></a>
+        
+    </div>
+    <div class="footer-contact">
+        <h3>Contact Info</h3>
+        <p>+1 310 555-0148</p>
+        <p>+1 424 555-0192</p>
+        <p>info@stackburger.com</p>
+        <p>424 N Beverly Dr,Beverl Hills,LA 90210</p>
+    </div>
+
+    <div class="credit">
+        &copy 2026 Created By<span> Hatice Kübra Koca</span> |All Rİghts Reserved
+    </div>
+</section>
+
+
+
+ <!-- footer section end -->
+
+
+<script src="js/script.js"></script>
+
+
+
+</body>
+</html>
