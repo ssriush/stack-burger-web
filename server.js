@@ -35,9 +35,9 @@ db = fs.existsSync(dbPath)
 ? new SQL.Database(fs.readFileSync(dbPath))
 : new SQL.Database();
 
-db.run(CREATE TABLE IF NOT EXISTS orders ( id INTEGER PRIMARY KEY AUTOINCREMENT, customer_name TEXT, customer_address TEXT, customer_phone TEXT, total_amount REAL, created_at DATETIME DEFAULT CURRENT_TIMESTAMP ));
+db.run(`CREATE TABLE IF NOT EXISTS orders ( id INTEGER PRIMARY KEY AUTOINCREMENT, customer_name TEXT, customer_address TEXT, customer_phone TEXT, total_amount REAL, created_at DATETIME DEFAULT CURRENT_TIMESTAMP )`);
 
-db.run(CREATE TABLE IF NOT EXISTS messages ( id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, email TEXT, phone TEXT, created_at DATETIME DEFAULT CURRENT_TIMESTAMP ));
+db.run(`CREATE TABLE IF NOT EXISTS messages ( id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, email TEXT, phone TEXT, created_at DATETIME DEFAULT CURRENT_TIMESTAMP )`);
 saveDb();
 }
 
@@ -45,7 +45,7 @@ app.post("/api/orders", (req, res) => {
 try {
 const { customer, items } = req.body || {};
 const total = (items || []).reduce(
-(s, i) => s + Number(i.price 0) * Number(i.qty 1),
+(s, i) => s + Number( i.price || 0) * Number(i.qty || 1),
 0
 );
 
