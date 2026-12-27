@@ -240,29 +240,66 @@ renderCart();
 
 
 
-
 const contactForm = document.querySelector(".contact form");
 const contactMsg = document.getElementById("contact-msg");
 
 if (contactForm && contactMsg) {
-contactForm.addEventListener("submit", async function (e) {
-e.preventDefault();
-const inputs = contactForm.querySelectorAll("input");
-const res = await fetch("/api/contact", {
-method: "POST",
-headers: { "Content-Type": "application/json" },
-body: JSON.stringify({
-name: inputs[0]?.value.trim() || "",
-email: inputs[1]?.value.trim() || "",
-phone: inputs[2]?.value.trim() || ""
-})
-});
-contactMsg.textContent = res.ok
-? "Thanks! We'll get back to you shortly."
-: "Error saving message.";
-contactMsg.classList.add("is-visible");
-if (res.ok) contactForm.reset();
-});
+  const inputs = contactForm.querySelectorAll("input");
+  const nameInput = inputs[0];
+  const emailInput = inputs[1];
+  const phoneInput = inputs[2];
+
+  // Ad: rakam ve sembolleri temizle (harf + boşluk kalsın)
+  nameInput?.addEventListener("input", () => {
+    nameInput.value = nameInput.value.replace(/[^a-zA-ZçğıöşüÇĞİÖŞÜ\s]/g, "");
+  });
+
+  // Telefon: sadece rakam, en fazla 11 hane
+  phoneInput?.addEventListener("input", () => {
+    phoneInput.value = phoneInput.value.replace(/\D/g, "").slice(0, 11);
+  });
+
+  contactForm.addEventListener("submit", async function (e) {
+    e.preventDefault();
+
+    const nameVal = nameInput?.value.trim() || "";
+    const emailVal = emailInput?.value.trim() || "";
+    const phoneVal = phoneInput?.value.trim() || "";
+
+    if (nameVal.length < 2) {
+      contactMsg.textContent = "Please enter a valid name.";
+      contactMsg.classList.add("is-visible");
+      return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+      contactMsg.textContent = "Please enter a valid email address.";
+      contactMsg.classList.add("is-visible");
+      return;
+    }
+
+    if (!/^\d{11}$/.test(phoneVal)) {
+      contactMsg.textContent = "Phone number must be 11 digits.";
+      contactMsg.classList.add("is-visible");
+      return;
+    }
+
+    const res = await fetch("/api/contact", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name: nameVal,
+        email: emailVal,
+        phone: phoneVal
+      })
+    });
+
+    contactMsg.textContent = res.ok
+      ? "Thanks! We'll get back to you shortly."
+      : "Error saving message.";
+    contactMsg.classList.add("is-visible");
+    if (res.ok) contactForm.reset();
+  });
 }
 
 
